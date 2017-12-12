@@ -1,3 +1,5 @@
+<img src="https://raw.githubusercontent.com/stephane-caron/pymanoid/master/doc/source/images/logo.png" width="350" align="right"/>
+
 Welcome to the pymanoid wiki!
 
 ## Getting started
