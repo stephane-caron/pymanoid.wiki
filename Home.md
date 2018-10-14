@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/stephane-caron/pymanoid/master/doc/source/images/logo.png" width="350" align="right"/>
+<img src="https://scaron.info/doc/pymanoid/_images/logo.png" width="350" align="right"/>
 
 Welcome to the pymanoid wiki!
 
