@@ -27,7 +27,7 @@ Bad choice of window size ;) You will need to crop the PNG files in the `pymanoi
 
 ### How can I read ground reaction force data from my simulation?
 
-This information is available when you compute supporting wrenches from the robot's current ``Stance`` or ``ContactSet``. If you based yourself on the [multi\_contact\_walking.py](https://github.com/stephane-caron/pymanoid/blob/master/examples/multi_contact_walking.py) example, it will be already computed for your by the wrench drawer and you can access it by:
+This information is available when you compute supporting wrenches from the robot's current ``Stance`` or ``ContactSet``. If you follow the [multi\_contact\_walking.py](https://github.com/stephane-caron/pymanoid/blob/master/examples/multi_contact_walking.py) example, it will be already computed by the wrench drawer so that you can access it by:
 
 ```python
 In [1]: wrench_drawer.find_supporting_wrenches(sim)
@@ -40,9 +40,9 @@ Out[1]:
          -1.58134258e-01,  -1.98530461e+00,   6.34234671e+00]))]
 ```
 
-The contact gives you the contact frame's position (``contact.p``) and orientation (``contact.R`` rotation matrix). The array is the 6D net wrench applied at the contact and given in the (local) contact frame. See the documentation of the [find supporting wrenches](https://scaron.info/doc/pymanoid/contact-stability.html#pymanoid.contact.ContactSet.find_supporting_wrenches) function for details.
+The contact gives you the contact frame's position (``contact.p``) and orientation (_e.g._ in the ``contact.R`` rotation matrix). The array is the 6D net wrench applied at the contact and given in the (local) contact frame. See the documentation of the [find supporting wrenches](https://scaron.info/doc/pymanoid/contact-stability.html#pymanoid.contact.ContactSet.find_supporting_wrenches) function for details.
 
-Note that these wrenches are used to check [contact stability]() as Pymanoid itself does [not implement dynamics simulation](https://github.com/stephane-caron/pymanoid/wiki/Frequently-Asked-Questions#does-pymanoid-implement-dynamics-simulation).
+Note that these wrenches are computed as a [contact stability criterion](https://scaron.info/teaching/contact-stability.html), as Pymanoid itself does [not implement dynamics simulation](https://github.com/stephane-caron/pymanoid/wiki/Frequently-Asked-Questions#does-pymanoid-implement-dynamics-simulation).
 
 ### Is it possible to read joint torques during my simulation?
 
