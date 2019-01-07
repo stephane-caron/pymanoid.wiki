@@ -3,8 +3,8 @@
 - [Does Pymanoid implement dynamics simulation?](#does-pymanoid-implement-dynamics-simulation)
 - [How can I record a video of my simulation?](#how-can-i-record-a-video-of-my-simulation)
 - [The video script returns an error "width/height not divisible by 2"](#the-video-script-returns-an-error-widthheight-not-divisible-by-2)
-- [How can I read ground reaction force data from my simulation?](#how-can-i-read-ground-reaction-force-data-from-my-simulation?)
-- [Is-it-possible-to-read-joint-torques-during-my-simulation?](#is-it-possible-to-read-joint-torques-during-my-simulation)
+- [How can I read ground reaction force data from my simulation?](#how-can-i-read-ground-reaction-force-data-from-my-simulation)
+- [Is it possible to read joint torques during my simulation?](#is-it-possible-to-read-joint-torques-during-my-simulation)
 
 ### Does Pymanoid implement dynamics simulation?
 
