@@ -3,6 +3,8 @@
 - [Does Pymanoid implement dynamics simulation?](#does-pymanoid-implement-dynamics-simulation)
 - [How can I record a video of my simulation?](#how-can-i-record-a-video-of-my-simulation)
 - [The video script returns an error "width/height not divisible by 2"](#the-video-script-returns-an-error-widthheight-not-divisible-by-2)
+- [How can I read ground reaction force data from my simulation?](#how-can-i-read-ground-reaction-force-data-from-my-simulation?)
+--[Is-it-possible-to-read-joint-torques-during-my-simulation?](#is-it-possible-to-read-joint-torques-during-my-simulation)
 
 ### Does Pymanoid implement dynamics simulation?
 
@@ -22,3 +24,26 @@ To record a video synchronized with your simulation time, call `sim.record("file
 ### The video script returns an error "width/height not divisible by 2".
 
 Bad choice of window size ;) You will need to crop the PNG files in the `pymanoid_rec/` temporary folder. For instance, if the resolution of these files is 1918x1059, `cd` to that folder and run `mogrify -crop 1918x1058+0+0 *.png`.
+
+### How can I read ground reaction force data from my simulation?
+
+This information is available when you compute supporting wrenches from the robot's current ``Stance`` or ``ContactSet``. If you based yourself on the [multi\_contact\_walking.py](https://github.com/stephane-caron/pymanoid/blob/master/examples/multi_contact_walking.py) example, it will be already computed for your by the wrench drawer and you can access it by:
+
+```python
+In [1]: wrench_drawer.find_supporting_wrenches(sim)
+Out[1]:
+[(<pymanoid.contact.Contact at 0x7f445df618d0>,
+  array([-1.50492126e+00,   1.73031405e+01,   3.33661876e+01,
+         -1.73530054e-02,  -1.01229542e+00,  -1.74638823e+00])),
+ (<pymanoid.contact.Contact at 0x7f445df61950>,
+  array([ 2.03891134e+00,  -1.72398441e+01,   1.65554170e+02,
+         -1.58134258e-01,  -1.98530461e+00,   6.34234671e+00]))]
+```
+
+The contact gives you the contact frame's position (``contact.p``) and orientation (``contact.R`` rotation matrix). The array is the 6D net wrench applied at the contact and given in the (local) contact frame. See the documentation of the [find supporting wrenches](https://scaron.info/doc/pymanoid/contact-stability.html#pymanoid.contact.ContactSet.find_supporting_wrenches) function for details.
+
+Note that these wrenches are used to check [contact stability]() as Pymanoid itself does [not implement dynamics simulation](https://github.com/stephane-caron/pymanoid/wiki/Frequently-Asked-Questions#does-pymanoid-implement-dynamics-simulation).
+
+### Is it possible to read joint torques during my simulation?
+
+Yes, by computing [inverse dynamics](https://scaron.info/doc/pymanoid/forward-kinematics.html#pymanoid.robot.Robot.compute_inverse_dynamics). You will need to provide a vector qdd of joint accelerations, while inverse kinematics will only give you a vector qd of joint velocities at each simulation step (stored in [robot.qd](https://scaron.info/doc/pymanoid/forward-kinematics.html#pymanoid.robot.Robot.qd)). You can take ``qdd`` as the filtered discrete derivative of this vector for instance.
