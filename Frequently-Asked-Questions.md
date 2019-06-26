@@ -38,10 +38,10 @@ In [1]: robot.left_foot.wrench
 Out[1]: array([-6.73440074, 16.54042313, 197.4917738, -9.4901811 , -21.72409512, 1.29245446])
 
 In [2]: robot.left_foot.force
-Out[2]: array([  -6.73440074,   16.54042313,  197.4917738 ])
+Out[2]: array([-6.73440074, 16.54042313, 197.4917738 ])
 
 In [3]: robot.left_foot.moment
-Out[3]: array([ -9.4901811 , -21.72409512,   1.29245446])
+Out[3]: array([-9.4901811, -21.72409512, 1.29245446])
 ```
 
 The ``wrench`` array is the 6D net wrench applied at the contact and given in the (local) contact frame. See the documentation of the [find supporting wrenches](https://scaron.info/doc/pymanoid/contact-stability.html#pymanoid.contact.ContactSet.find_supporting_wrenches) function for details. Note that these wrenches are computed as a [contact stability criterion](https://scaron.info/teaching/contact-stability.html), as Pymanoid itself does [not provide forward dynamics](https://github.com/stephane-caron/pymanoid/wiki/Frequently-Asked-Questions##does-pymanoid-include-a-forward-dynamics-simulator).
