@@ -25,22 +25,26 @@ Bad choice of window size ;) You will need to crop the PNG files in the `pymanoi
 
 ### How can I read ground reaction force data from my simulation?
 
-This information is available when you compute supporting wrenches from the robot's current ``Stance`` or ``ContactSet``. If you follow the [multi\_contact\_walking.py](https://github.com/stephane-caron/pymanoid/blob/master/examples/multi_contact_walking.py) example, it will be already computed by the wrench drawer so that you can access it by:
+First, you need to schedule your robot's wrench distributor to the simulation (see for instance the [horizontal_walking.py](https://github.com/stephane-caron/pymanoid/blob/master/examples/horizontal_walking.py) example):
 
 ```python
-In [1]: wrench_drawer.find_supporting_wrenches(sim)
-Out[1]:
-[(<pymanoid.contact.Contact at 0x7f445df618d0>,
-  array([-1.50492126e+00,   1.73031405e+01,   3.33661876e+01,
-         -1.73530054e-02,  -1.01229542e+00,  -1.74638823e+00])),
- (<pymanoid.contact.Contact at 0x7f445df61950>,
-  array([ 2.03891134e+00,  -1.72398441e+01,   1.65554170e+02,
-         -1.58134258e-01,  -1.98530461e+00,   6.34234671e+00]))]
+sim.schedule(robot.wrench_distributor, log_comp_times=True)
 ```
 
-The contact gives you the contact frame's position (``contact.p``) and orientation (_e.g._ in the ``contact.R`` rotation matrix). The array is the 6D net wrench applied at the contact and given in the (local) contact frame. See the documentation of the [find supporting wrenches](https://scaron.info/doc/pymanoid/contact-stability.html#pymanoid.contact.ContactSet.find_supporting_wrenches) function for details.
+Reaction wrenches for each link in contact are then stored in the attributes of that link:
 
-Note that these wrenches are computed as a [contact stability criterion](https://scaron.info/teaching/contact-stability.html), as Pymanoid itself does [not implement dynamics simulation](https://github.com/stephane-caron/pymanoid/wiki/Frequently-Asked-Questions#does-pymanoid-implement-dynamics-simulation).
+```python
+In [1]: robot.left_foot.wrench
+Out[1]: array([-6.73440074, 16.54042313, 197.4917738, -9.4901811 , -21.72409512, 1.29245446])
+
+In [2]: robot.left_foot.force
+Out[2]: array([  -6.73440074,   16.54042313,  197.4917738 ])
+
+In [3]: robot.left_foot.moment
+Out[3]: array([ -9.4901811 , -21.72409512,   1.29245446])
+```
+
+The ``wrench`` array is the 6D net wrench applied at the contact and given in the (local) contact frame. See the documentation of the [find supporting wrenches](https://scaron.info/doc/pymanoid/contact-stability.html#pymanoid.contact.ContactSet.find_supporting_wrenches) function for details. Note that these wrenches are computed as a [contact stability criterion](https://scaron.info/teaching/contact-stability.html), as Pymanoid itself does [not provide forward dynamics](https://github.com/stephane-caron/pymanoid/wiki/Frequently-Asked-Questions##does-pymanoid-include-a-forward-dynamics-simulator).
 
 ### Is it possible to read joint torques during my simulation?
 
