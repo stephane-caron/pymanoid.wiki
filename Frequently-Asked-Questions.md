@@ -1,6 +1,6 @@
 ### Questions
 
-- [Does Pymanoid implement dynamics simulation?](#does-pymanoid-implement-dynamics-simulation)
+- [Does Pymanoid include a forward dynamics simulator?](#does-pymanoid-include-a-forward-dynamics-simulator)
 - [How can I record a video of my simulation?](#how-can-i-record-a-video-of-my-simulation)
 - [The video script returns an error "width/height not divisible by 2"](#the-video-script-returns-an-error-widthheight-not-divisible-by-2)
 - [How can I read ground reaction force data from my simulation?](#how-can-i-read-ground-reaction-force-data-from-my-simulation)
