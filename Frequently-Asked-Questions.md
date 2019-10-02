@@ -49,3 +49,30 @@ The ``wrench`` array is the 6D net wrench applied at the contact and given in th
 ### Is it possible to read joint torques during my simulation?
 
 Yes, by computing [inverse dynamics](https://scaron.info/doc/pymanoid/forward-kinematics.html#pymanoid.robot.Robot.compute_inverse_dynamics). You will need to provide a vector qdd of joint accelerations, while inverse kinematics will only give you a vector qd of joint velocities at each simulation step (stored in [robot.qd](https://scaron.info/doc/pymanoid/forward-kinematics.html#pymanoid.robot.Robot.qd)). You can take ``qdd`` as the filtered discrete derivative of this vector for instance.
+
+### Can end-effectors track a pre-defined (e.g. sinusoidal) trajectory?
+
+For starters, you can set the position or orientation of your end-effectors directly using the corresponding functions. Assuming for instance that you configured a left hand task in your current stance, ``stance.left_hand.set_pos([0.0, 0.5, 0.8])`` sets the position of the left hand manipulator in the world frame. From there, you can track a pre-defined trajectory by writing a small process that sets the end effector position at each simulation tick:
+
+```python
+class LeftHandSineTrajectory(pymanoid.Process):
+
+    def __init__(self, left_hand):
+        super(LeftHandSineTrajectory, self).__init__()  # mandatory for any process
+        self.init_y = left_hand.y
+        self.left_hand = left_hand
+        self.time = 0
+
+    def on_tick(self, sim):
+        self.time += sim.dt
+        self.left_hand.set_y(self.init_y + 0.1 * numpy.sin(self.time))
+```
+
+You can start or stop trajectory tracking by scheduling the corresponding process:
+
+```python
+sine = LeftHandSineTrajectory(stance.left_hand)
+sim.schedule(sine)  # start tracking
+sim.start()  # if not started yet
+sim.unschedule(sine)  # stop tracking
+```
