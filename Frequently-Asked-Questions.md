@@ -5,6 +5,7 @@
 - [The video script returns an error "width/height not divisible by 2"](#the-video-script-returns-an-error-widthheight-not-divisible-by-2)
 - [How can I read ground reaction force data from my simulation?](#how-can-i-read-ground-reaction-force-data-from-my-simulation)
 - [Is it possible to read joint torques during my simulation?](#is-it-possible-to-read-joint-torques-during-my-simulation)
+- [Can end-effectors track a pre-defined (e.g. sinusoidal) trajectory?](#can-end-effectors-track-a-pre-defined-eg-sinusoidal-trajectory)
 
 ### Does Pymanoid include a forward dynamics simulator?
 
